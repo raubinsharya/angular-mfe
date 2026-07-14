@@ -1,9 +1,10 @@
 import { Component, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { RemoteTab } from './remote-tab/remote-tab';
 
 @Component({
   selector: 'app-root',
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RemoteTab],
   templateUrl: './app.html',
   styleUrl: './app.scss'
 })
