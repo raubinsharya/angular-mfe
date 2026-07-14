@@ -1,0 +1,13 @@
+<div class="app-container">
+  <nav class="navbar">
+    <div class="logo">Angular MFE</div>
+    <div class="nav-links">
+      <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a>
+      <a routerLink="/remote-app" routerLinkActive="active">Remote App Page</a>
+    </div>
+  </nav>
+
+  <main class="content">
+    <router-outlet></router-outlet>
+  </main>
+</div>

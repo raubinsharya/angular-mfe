@@ -1,0 +1,33 @@
+<div class="home-container">
+  <h2>Host Dashboard</h2>
+  <p class="subtitle">Welcome to the main shell application. Use the tabs below to navigate.</p>
+  
+  <div class="tabs">
+    <button [class.active]="activeTab === 'local'" (click)="setTab('local')">
+      Local Content
+    </button>
+    <button [class.active]="activeTab === 'remote'" (click)="setTab('remote')">
+      Remote Component (Tab)
+    </button>
+  </div>
+  
+  <div class="tab-content">
+    @if (activeTab === 'local') {
+      <div class="local-content">
+        <div class="info-card">
+          <h3>Native Host Feature</h3>
+          <p>This tab is part of the host application itself.</p>
+          <div class="placeholder-graphic"></div>
+        </div>
+      </div>
+    } @else if (activeTab === 'remote') {
+      @if (RemoteTabComponent) {
+        <ng-container *ngComponentOutlet="RemoteTabComponent"></ng-container>
+      } @else if (loadingError) {
+        <div class="error-msg">Failed to load remote component. Ensure the remote app is running.</div>
+      } @else {
+        <div class="loading-spinner">Loading remote component...</div>
+      }
+    }
+  </div>
+</div>
